@@ -8,42 +8,145 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  :root{--cream:#F5EBD8;--ink:#2A0E1A;--ember:#E8892B;--muted:#7D6450}
+  :root{--ink:#2A0E1A;--brown:#5C3A24;--ember:#E8892B;--card:#FFFDF8;--line:#E3D2B2}
   *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
   body{
-    background-color:#E8D3AE;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M0 110 L60 50 L120 110 L180 50 L240 110 M0 200 L60 140 L120 200 L180 140 L240 200 M60 50 L120 -10 L180 50 M60 140 L120 80 L180 140 M0 20 L30 -10 M210 20 L240 -10' fill='none' stroke='%23F4E3C2' stroke-opacity='1' stroke-width='12' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");background-size:240px 240px;
+    background-color:#E8D3AE;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cpath d='M0 110 L60 50 L120 110 L180 50 L240 110 M0 200 L60 140 L120 200 L180 140 L240 200 M60 50 L120 -10 L180 50 M60 140 L120 80 L180 140 M0 20 L30 -10 M210 20 L240 -10' fill='none' stroke='%23F4E3C2' stroke-opacity='1' stroke-width='12' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-size:240px 240px;
     color:var(--ink);
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-    padding:env(safe-area-inset-top,0px) 16px env(safe-area-inset-bottom,0px);
+    font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+    -webkit-tap-highlight-color:transparent;
   }
-  .wrap{max-width:900px;margin:0 auto;padding:40px 0 56px;display:flex;flex-direction:column;gap:28px}
-  .brand{display:flex;justify-content:center}
-  .brand img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ink)}
-  figure{
-    background:#fff;
-    border:1px solid #E3D2B2;
-    border-radius:18px;
-    padding:10px;
-    box-shadow:0 10px 24px rgba(42,14,26,.08);
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* header */
+  .top{display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 16px 18px}
+  .top img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid var(--ink);background:#fff}
+  .price-note{
+    display:inline-block;font-size:18px;font-weight:500;color:var(--brown);
   }
-  img.menu{display:block;width:100%;height:auto;border-radius:10px}
-  .foot{display:block;width:max-content;max-width:100%;margin:0 auto;padding:0;text-align:center;font-family:'Tajawal',sans-serif;font-size:18px;font-weight:500;color:#5C3A24;background:none;border:0;box-shadow:none}
+
+  /* sticky quick nav */
+  .quick{
+    position:sticky;top:0;z-index:20;
+    background:rgba(232,211,174,.92);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    overflow-x:auto;scrollbar-width:none;
+  }
+  .quick::-webkit-scrollbar{display:none}
+  .quick ul{list-style:none;display:flex;gap:8px;padding:10px 14px;justify-content:center;min-width:max-content;margin:0 auto}
+  .quick a{
+    display:block;padding:8px 16px;min-height:40px;line-height:24px;
+    border-radius:999px;background:var(--card);border:1px solid var(--line);
+    color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;
+    transition:background-color .2s,color .2s,border-color .2s;
+  }
+  .quick a:hover{border-color:var(--ink)}
+  .quick a:focus-visible,.zoom:focus-visible,.totop:focus-visible,.close:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
+  .quick a.active,.quick a:active{background:var(--ink);color:var(--card);border-color:var(--ink)}
+
+  /* menu */
+  main{max-width:900px;margin:0 auto;padding:12px 16px 40px;display:flex;flex-direction:column;gap:30px}
+  section{scroll-margin-top:84px}
+  .cap{font-size:15px;font-weight:700;color:var(--brown);margin:0 4px 10px}
+  figure{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:0 10px 24px rgba(42,14,26,.08)}
+  .zoom{
+    display:block;width:100%;padding:0;border:0;background:none;cursor:zoom;border-radius:10px;overflow:hidden;
+  }
+  .zoom img{display:block;width:100%;height:auto}
+  .hint{margin-top:8px;text-align:center;font-size:13px;color:var(--brown)}
+
+  /* reveal animation */
   .js .reveal{opacity:0;transform:translateY(36px) scale(.96);filter:blur(6px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s ease}
   .js .reveal.in{opacity:1;transform:none;filter:none}
-  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;filter:none;transition:none}}
+
+  /* lightbox */
+  dialog{
+    border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;
+    background:rgba(20,8,14,.96);
+  }
+  dialog::backdrop{background:transparent}
+  .lb{position:fixed;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom}
+  .lb img{display:block;width:100%;height:auto;min-width:100%}
+  .close{
+    position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:5;
+    width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);
+    font-size:24px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25);
+  }
+  .lb-hint{
+    position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:50%;transform:translateX(-50%);
+    background:rgba(255,253,248,.92);color:var(--ink);font-size:13px;padding:6px 14px;border-radius:999px;pointer-events:none;
+  }
+
+  /* back to top */
+  .totop{
+    position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);right:16px;z-index:15;
+    width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--ink);color:var(--card);
+    font-size:22px;line-height:1;text-decoration:none;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(42,14,26,.25);
+    opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s;
+  }
+  .totop.show{opacity:1;transform:none;pointer-events:auto}
+
+  .foot{text-align:center;font-size:13px;color:var(--brown);padding:0 16px 28px}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .js .reveal{opacity:1;transform:none;filter:none;transition:none}
+    .totop{transition:none}
+  }
 </style>
 </head>
-<body>
-<main class="wrap">
-  <div class="brand"><img src="img/logo.jpg" alt="شعار ميتو"></div>
-  <p class="foot">الأسعار لا تشمل الضريبة</p>
-  <figure class="reveal"><img class="menu" src="img/menu-1.jpg" alt="الفطائر الحادقة والحلوة" loading="lazy"></figure>
-  <figure class="reveal"><img class="menu" src="img/menu-2.jpg" alt="البيتزا والكريب والوجبات والمكرونات" loading="lazy"></figure>
-  <figure class="reveal"><img class="menu" src="img/menu-3.jpg" alt="الشاورما" loading="lazy"></figure>
-  <figure class="reveal"><img class="menu" src="img/menu-4.jpg" alt="البارتا" loading="lazy"></figure>
-  </main>
+<body id="top">
+<header class="top">
+  <img src="img/logo.jpg" alt="شعار ميتو">
+  <p class="price-note">الأسعار لا تشمل الضريبة</p>
+</header>
+
+<nav class="quick" aria-label="أقسام المنيو">
+  <ul>
+    <li><a href="#s1">الفطائر</a></li>
+    <li><a href="#s2">بيتزا وكريب</a></li>
+    <li><a href="#s3">الشاورما</a></li>
+    <li><a href="#s4">البارتا</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="s1">
+    <figure class="reveal"><button class="zoom" data-src="img/menu-1.jpg" aria-label="كبّر صورة الفطائر"><img src="img/menu-1.jpg" alt="الفطائر الحادقة والحلوة" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section id="s2">
+    <figure class="reveal"><button class="zoom" data-src="img/menu-2.jpg" aria-label="كبّر صورة البيتزا والكريب"><img src="img/menu-2.jpg" alt="البيتزا والكريب والوجبات والمكرونات" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section id="s3">
+    <figure class="reveal"><button class="zoom" data-src="img/menu-3.jpg" aria-label="كبّر صورة الشاورما"><img src="img/menu-3.jpg" alt="الشاورما" loading="lazy" decoding="async"></button></figure>
+  </section>
+  <section id="s4">
+    <figure class="reveal"><button class="zoom" data-src="img/menu-4.jpg" aria-label="كبّر صورة البارتا"><img src="img/menu-4.jpg" alt="البارتا" loading="lazy" decoding="async"></button></figure>
+  </section>
+</main>
+
+<p class="foot">اضغط على أي صورة عشان تكبّرها</p>
+
+<dialog id="lightbox" aria-label="عرض الصورة">
+  <button class="close" id="closeBtn" aria-label="قفل">×</button>
+  <div class="lb" id="lbScroll"><img id="lbImg" alt=""></div>
+  <div class="lb-hint">كبّر بصباعين أو اسحب للتحريك</div>
+</dialog>
+
+<a href="#top" class="totop" id="totop" aria-label="ارجع لفوق">↑</a>
+
 <script>
 document.documentElement.classList.add('js');
+
+// reveal sections as they enter the screen (plays again when scrolled back)
 (function(){
   var els=document.querySelectorAll('.reveal');
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
@@ -51,6 +154,48 @@ document.documentElement.classList.add('js');
     entries.forEach(function(en){ en.target.classList.toggle('in', en.isIntersecting); });
   },{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
   els.forEach(function(e){io.observe(e)});
+})();
+
+// quick nav: highlight current section
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.quick a'));
+  var map={};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        links.forEach(function(a){a.classList.remove('active')});
+        var a=map[en.target.id]; if(a) a.classList.add('active');
+      }
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){ var s=document.getElementById(id); if(s) io.observe(s); });
+})();
+
+// back to top button
+(function(){
+  var b=document.getElementById('totop');
+  function upd(){ b.classList.toggle('show', window.scrollY>600); }
+  window.addEventListener('scroll',upd,{passive:true}); upd();
+})();
+
+// lightbox
+(function(){
+  var dlg=document.getElementById('lightbox');
+  var img=document.getElementById('lbImg');
+  var scroller=document.getElementById('lbScroll');
+  document.querySelectorAll('.zoom').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      img.src=btn.getAttribute('data-src');
+      img.alt=btn.querySelector('img').alt;
+      dlg.showModal();
+      scroller.scrollTop=0;
+    });
+  });
+  document.getElementById('closeBtn').addEventListener('click',function(){ dlg.close(); });
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  dlg.addEventListener('close',function(){ img.removeAttribute('src'); });
 })();
 </script>
 </body>
