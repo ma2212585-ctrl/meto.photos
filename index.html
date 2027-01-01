@@ -109,15 +109,6 @@
   <p class="price-note">الأسعار لا تشمل الضريبة</p>
 </header>
 
-<nav class="quick" aria-label="أقسام المنيو">
-  <ul>
-    <li><a href="#s1">الفطائر</a></li>
-    <li><a href="#s2">بيتزا وكريب</a></li>
-    <li><a href="#s3">الشاورما</a></li>
-    <li><a href="#s4">البارتا</a></li>
-  </ul>
-</nav>
-
 <main>
   <section id="s1">
     <figure class="reveal"><button class="zoom" data-src="img/menu-1.jpg" aria-label="كبّر صورة الفطائر"><img src="img/menu-1.jpg" alt="الفطائر الحادقة والحلوة" loading="lazy" decoding="async"></button></figure>
@@ -156,22 +147,6 @@ document.documentElement.classList.add('js');
   els.forEach(function(e){io.observe(e)});
 })();
 
-// quick nav: highlight current section
-(function(){
-  var links=[].slice.call(document.querySelectorAll('.quick a'));
-  var map={};
-  links.forEach(function(a){ map[a.getAttribute('href').slice(1)]=a; });
-  if(!('IntersectionObserver' in window)) return;
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){
-        links.forEach(function(a){a.classList.remove('active')});
-        var a=map[en.target.id]; if(a) a.classList.add('active');
-      }
-    });
-  },{rootMargin:'-45% 0px -50% 0px'});
-  Object.keys(map).forEach(function(id){ var s=document.getElementById(id); if(s) io.observe(s); });
-})();
 
 // back to top button
 (function(){
